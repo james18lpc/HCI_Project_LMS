@@ -51,5 +51,5 @@ export function Preview() {
 export function StudentRoute() {
   const { studentId = '' } = useParams()
   if (!students.some(student => student.id === studentId)) return <main className={s.container}><h1>Student unavailable</h1><p>Check the student link and try again.</p></main>
-  return <><header className={s.top}><div className={s.topInner}><Brand/><span className={s.workspace}>Student workspace</span></div></header><main className={s.container}><GradeView studentId={studentId} snapshot="current"/></main></>
+  return <><header className={s.top}><div className={s.topInner}><Brand/><span className={s.workspace}>Student workspace</span><Link className={s.textLink} to="/student/schedule">Course schedule</Link></div></header><main className={s.container}><GradeView studentId={studentId} snapshot="current"/></main></>
 }

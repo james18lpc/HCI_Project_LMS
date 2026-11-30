@@ -50,8 +50,15 @@ export const basePolicy: GradePolicy = {
 export const modules = ['Field research', 'Prototyping', 'Design evaluation'].map((title, i) => ({
   id: 'm' + i, title, assignmentIds: assignments.slice(i * 5, i * 5 + 5).map(a => a.id),
 }))
+export const demoScheduleDate = '2026-11-30'
+export const courseHolidays: Record<string, string> = {
+  '2026-09-07': 'Labor Day',
+  '2026-11-26': 'Thanksgiving',
+  '2026-11-27': 'Thanksgiving break',
+}
 export const schedule: ScheduleItem[] = assignments.flatMap((a): ScheduleItem[] => [
   { id: a.id, title: a.title, kind: 'assignment', date: a.due },
+  { id: a.id + '-page', title: a.title + ' course page', kind: 'page', date: a.due, dependsOn: a.id },
   { id: a.id + '-module', title: a.title + ' module item', kind: 'module', date: a.due, dependsOn: a.id },
   { id: a.id + '-calendar', title: a.title + ' calendar entry', kind: 'calendar', date: a.due, dependsOn: a.id },
   { id: a.id + '-announcement', title: a.title + ' announcement', kind: 'announcement', date: shiftDate(a.due, -3), dependsOn: a.id },

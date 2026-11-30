@@ -1,0 +1,31 @@
+.heading,.threadHeading,.queueLink > div,.messages li > div { display: flex; align-items: center; justify-content: space-between; gap: .65rem; flex-wrap: wrap; }
+.heading { margin-bottom: .15rem; }
+.layout { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.8fr); gap: 1.2rem; align-items: start; }
+.queueHeader,.conversationHeader,.reply { padding: 1.05rem 1.25rem; display: grid; gap: .8rem; }
+.queueHeader,.conversationHeader { background: #fbfafd; border-bottom: 1px solid var(--line); }
+.queueHeader h3,.threadHeading h3 { font-size: 1.15rem; letter-spacing: -.025em; }
+.queue,.messages { list-style: none; margin: 0; padding: 0; }
+.queue li + li { border-top: 1px solid var(--line); }
+.queueLink { display: grid; gap: .3rem; padding: .8rem 1.25rem; text-decoration: none; color: var(--ink); border-left: 3px solid transparent; }
+.queueLink:focus-visible { outline-offset: -3px; }
+.queueLink:hover,.queueLink[aria-current="page"] { background: #f0ebf7; }
+.queueLink[aria-current="page"] { border-left-color: var(--accent); }
+.queueLink strong { font-size: .95rem; }
+.queueLink div > span:first-child,.queueLink small,.threadHeading p,.reply p,.messages time { font-size: .85rem; color: var(--muted); }
+.queueLink small { display: flex; align-items: center; gap: .35rem; }
+.status { padding: .12rem .55rem; border-radius: 1rem; background: #eee9f7; color: #564478; font-size: .8rem; font-weight: 650; white-space: nowrap; }
+.status[data-status="in-progress"] { background: #f7eddc; color: #75531f; }
+.status[data-status="resolved"] { background: #e7f2eb; color: #345f49; }
+.threadControls { display: flex; align-items: end; flex-wrap: wrap; gap: .6rem; }
+.messages { display: grid; gap: .75rem; padding: 1.15rem 1.25rem; }
+.messages li { display: grid; gap: .35rem; padding: .8rem .9rem; border-radius: .65rem; border: 1px solid var(--line); }
+.messages li[data-author="staff"] { background: #f4f0fa; margin-left: 1.3rem; }
+.messages p,.replyPreview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply { border-top: 1px solid var(--line); }
+.reply button { justify-self: start; }
+.replyPreview { margin: .7rem 0 0; background: #f4f0fa; border-left: 3px solid #a796c2; padding: .65rem .85rem; }
+@media (max-width: 680px) {
+  .layout { grid-template-columns: 1fr; }
+  .heading { padding-bottom: .65rem; }
+  .queueHeader,.conversationHeader,.reply,.messages { padding: .85rem 1rem; }
+}

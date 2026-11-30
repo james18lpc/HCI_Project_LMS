@@ -58,6 +58,13 @@ describe('worked course grade', () => {
 })
 
 describe('student visibility', () => {
+  it('reweights released categories without counting held final exam points', () => {
+    const policy = { ...basePolicy, weights: { studio: 0, exercises: 0, midterms: 25, final: 75 } }
+    const current = studentRows('s1', assignments, gradeRecords, 'current')
+    const proposed = studentRows('s1', assignments, gradeRecords, 'proposed')
+    expect(calculateGrade(current, policy).total).toBe(76)
+    expect(calculateGrade(proposed, policy).total).toBe(88.75)
+  })
   it('keeps draft changes private even for a previously released score or comment', () => {
     const record = { ...gradeRecords[0], draftScore: { points: 0, adjustment: 0 }, draftComment: 'Unreleased feedback' }
     const current = studentRows('s1', assignments, [record], 'current')[0]

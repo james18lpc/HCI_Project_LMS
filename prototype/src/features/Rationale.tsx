@@ -2,6 +2,8 @@ import { useDemo } from '../store/demo'
 import styles from './grading.module.css'
 
 const evidence = {
+  C1: { theme: 'Priority 5 · Communication for teaching teams', text: '“Everybody on the team can see it. There should be an inbox for that.”', source: 'CS-B, A09' },
+  R2: { theme: 'Theme 7 · Bounded automation / Priority 3 · Single source of truth', text: 'Shifting a timeline after a snow day was among the most supported automation tasks in the interviews.', source: 'Interview evidence summary' },
   G1: { theme: 'Theme 3 · Flexible and transparent grading', text: 'ST, AP and the joint CS instructors described limits on weighting and grading schemes. This theme appeared in all seven sessions.', source: 'Interview evidence summary' },
   G2: { theme: 'Theme 3 · Flexible and transparent grading', text: '“Students who missed the announcement were shocked at their grade.”', source: 'ST' },
   G3: { theme: 'Theme 3 · Flexible and transparent grading', text: '“The manual grade-posting setting is my biggest pet peeve.”', source: 'P2' },

@@ -40,7 +40,7 @@ export type Student = { id: string; name: string; group: number }
 export type ScheduleItem = {
   id: string
   title: string
-  kind: 'assignment' | 'module' | 'calendar' | 'announcement' | 'reminder'
+  kind: 'assignment' | 'page' | 'module' | 'calendar' | 'announcement' | 'reminder'
   date: string
   dependsOn?: string
 }
