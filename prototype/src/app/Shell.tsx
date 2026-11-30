@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { BookOpen, CalendarDays, Eye, GraduationCap, RotateCcw, SlidersHorizontal, UsersRound } from 'lucide-react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { course, students } from '../fixtures/course'
+import { useDemo } from '../store/demo'
+import { Brand, ConfirmDialog } from './components'
+import s from './ui.module.css'
+
+export function Shell() {
+  const [confirm, setConfirm] = useState(false)
+  const [resetKey, setResetKey] = useState(0)
+  const [notice, setNotice] = useState('')
+  const studentId = useDemo(state => state.studentId)
+  const reset = useDemo(state => state.reset)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const preview = pathname.includes('/preview/')
+  return <>
+    <a href="#main" className={s.skip}>Skip to workspace</a>
+    <header className={s.top}><div className={s.topInner}><Brand/><span className={s.workspace}>Faculty workspace</span>
+      <div className={s.profile}><span><strong>{course.instructor}</strong><small>Instructor</small></span><b aria-hidden="true">AR</b></div>
+    </div></header>
+    <div className={s.container}>
+      <section className={s.banner} aria-label="Course information">
+        <div className={s.bannerText}><div className={s.courseCode}><GraduationCap size={16}/>{course.code}</div>
+          <h1>{course.name}</h1><div className={s.courseMeta}><span><CalendarDays size={15}/>{course.term}</span><i/><span><UsersRound size={16}/>{students.length} students</span></div>
+        </div>
+        <div className={s.art} aria-hidden="true"><div className={s.grid}/><div className={s.sheetBack}/><div className={s.sheet}><div className={s.sheetLine}/><div className={s.shapes}><i/><b/><em/></div><div className={s.sheetFoot}/></div><div className={s.crossOne}>+</div><div className={s.crossTwo}>+</div></div>
+      </section>
+      <nav className={s.nav} aria-label="Course tools"><Link className={!preview ? s.active : ''} aria-current={!preview ? 'page' : undefined} to="/grading/policy"><SlidersHorizontal size={17}/>Grading policy</Link>
+        <Link className={preview ? s.active : ''} aria-current={preview ? 'page' : undefined} to={'/grading/preview/' + studentId}><Eye size={18}/>Student preview</Link></nav>
+      <main id="main" key={resetKey} tabIndex={-1}><Outlet/></main>
+      <footer className={s.footer}><span><BookOpen size={15}/>{course.code} · Course workspace</span><button onClick={() => setConfirm(true)}><RotateCcw size={14}/>Reset demo data</button></footer>
+      <div role="status" className={s.small}>{notice}</div>
+    </div>
+    {confirm && <ConfirmDialog title="Reset demo data?" action="Reset demo data" onClose={() => setConfirm(false)} onConfirm={() => {
+      reset(); setConfirm(false); setResetKey(k => k + 1); setNotice('Demo data reset.'); navigate('/grading/policy')
+    }}><p>Restore the original course policy, sample student, and released grades for a new walkthrough.</p></ConfirmDialog>}
+  </>
+}
