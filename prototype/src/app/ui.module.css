@@ -46,6 +46,14 @@
 .nav { display: flex; align-items: stretch; border-bottom: 1px solid #dad8e1; gap: 1.9rem; }
 .nav a { color: #696572; padding: .95rem .15rem .83rem; text-decoration: none; border-bottom: 3px solid transparent; font-size: .94rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
 .nav a.active { color: var(--accent); border-color: #7860a7; }
+.toolRow { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1px solid var(--line); }
+.toolRow .nav { border-bottom: none; }
+.rationaleSwitch { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: #514763; cursor: pointer; padding: .45rem .1rem; }
+.rationaleSwitch input { accent-color: var(--accent); width: 1rem; height: 1rem; }
+@media (max-width: 480px) {
+  .toolRow .nav { flex-wrap: wrap; gap: .15rem .85rem; }
+  .toolRow .nav a { font-size: .85rem; gap: .25rem; }
+}
 .nav a:hover,.textLink:hover { color: #37275d; }
 .pageTitle { padding: 1.6rem 0 1.15rem; }
 .pageTitle h2,.gradeHead h2 { font-size: clamp(1.65rem, 2.4vw, 2.05rem); letter-spacing: -.048em; line-height: 1.25; }

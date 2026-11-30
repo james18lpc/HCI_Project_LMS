@@ -17,4 +17,10 @@ describe('proposed date propagation', () => {
   it('moves consistently across daylight saving time and month boundaries', () => {
     expect(shiftDate('2026-10-31', 2)).toBe('2026-11-02')
   })
+  it('keeps earlier reminders aligned when moving one assignment backward across a month', () => {
+    const changes = proposeDateChange(schedule, 'a2', '2026-09-01')
+    expect(changes.find(c => c.id === 'a2-announcement')?.after).toBe('2026-08-29')
+    expect(changes.find(c => c.id === 'a2-reminder')?.after).toBe('2026-08-31')
+    expect(changes.some(c => c.id === 'a1')).toBe(false)
+  })
 })

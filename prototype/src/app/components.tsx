@@ -7,11 +7,11 @@ export function Brand() {
   return <div className={s.brand}><span className={s.brandMark}><Layers size={22} strokeWidth={2.4}/></span>Course Hub</div>
 }
 
-export function StudentSelect({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+export function StudentSelect({ value, onChange, label = 'Sample student' }: { value: string; onChange: (id: string) => void; label?: string }) {
   const person = students.find(student => student.id === value)!
   return <label className={s.studentSelect}>
     <span className={s.avatar} aria-hidden="true">{person.name.split(' ').map(n => n[0]).join('')}</span>
-    <span><span className={s.micro}>Sample student</span><strong>{person.name}</strong></span>
+    <span><span className={s.micro}>{label}</span><strong>{person.name}</strong></span>
     <ChevronDown size={16} aria-hidden="true"/>
     <select aria-label="Select student" value={value} onChange={e => onChange(e.target.value)}>
       {students.map(student => <option key={student.id} value={student.id}>{student.name}</option>)}

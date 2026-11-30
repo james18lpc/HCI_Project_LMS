@@ -2,13 +2,15 @@ import { BookOpen, ExternalLink, Eye, LockKeyhole } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Brand, StudentSelect } from '../app/components'
 import { calculateGrade, letterGrade, scorePoints, studentRows, type GradeSnapshot } from '../domain/grades'
-import { assignments, course, gradeRecords, students } from '../fixtures/course'
+import { assignments, course, students } from '../fixtures/course'
+import { Rationale } from './Rationale'
 import { useDemo } from '../store/demo'
 import { categories } from '../domain/types'
 import s from '../app/ui.module.css'
 
 export function GradeView({ studentId, snapshot }: { studentId: string; snapshot: GradeSnapshot }) {
   const policy = useDemo(state => snapshot === 'current' ? state.released : state.draft)
+  const gradeRecords = useDemo(state => state.records)
   const student = students.find(item => item.id === studentId)!
   const rows = studentRows(studentId, assignments, gradeRecords, snapshot)
   const grade = calculateGrade(rows, policy)
@@ -36,6 +38,7 @@ export function Preview() {
   const snapshot = params.get('view') === 'proposed' ? 'proposed' : 'current'
   if (!students.some(student => student.id === studentId)) return <Navigate replace to="/grading/preview/s1"/>
   return <><div className={s.pageTitle}><h2>Student preview</h2><p>Inspect a student’s grades and feedback before you release changes.</p></div>
+    <Rationale id="G2"/>
     <div className={s.previewToolbar}><StudentSelect value={studentId} onChange={id => { selectStudent(id); navigate('/grading/preview/' + id + '?view=' + snapshot) }}/>
       <div className={s.segments} role="group" aria-label="Preview snapshot">{(['current', 'proposed'] as const).map(mode => <button key={mode} aria-pressed={mode === snapshot} onClick={() => setParams({ view: mode })}>{mode === 'current' ? 'Currently visible' : 'After proposed release'}</button>)}</div>
       <Link className={s.textLink} to={'/student/' + studentId + '/grades'}>Open student route<ExternalLink size={14}/></Link>

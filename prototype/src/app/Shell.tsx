@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, CalendarDays, Eye, GraduationCap, RotateCcw, SlidersHorizontal, UsersRound } from 'lucide-react'
+import { BookOpen, CalendarDays, ClipboardList, Eye, GraduationCap, RotateCcw, SlidersHorizontal, UsersRound } from 'lucide-react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { course, students } from '../fixtures/course'
 import { useDemo } from '../store/demo'
@@ -12,9 +12,11 @@ export function Shell() {
   const [notice, setNotice] = useState('')
   const studentId = useDemo(state => state.studentId)
   const reset = useDemo(state => state.reset)
+  const { rationale, toggleRationale } = useDemo()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const preview = pathname.includes('/preview/')
+  const policy = pathname === '/grading/policy'
   return <>
     <a href="#main" className={s.skip}>Skip to workspace</a>
     <header className={s.top}><div className={s.topInner}><Brand/><span className={s.workspace}>Faculty workspace</span>
@@ -27,8 +29,10 @@ export function Shell() {
         </div>
         <div className={s.art} aria-hidden="true"><div className={s.grid}/><div className={s.sheetBack}/><div className={s.sheet}><div className={s.sheetLine}/><div className={s.shapes}><i/><b/><em/></div><div className={s.sheetFoot}/></div><div className={s.crossOne}>+</div><div className={s.crossTwo}>+</div></div>
       </section>
-      <nav className={s.nav} aria-label="Course tools"><Link className={!preview ? s.active : ''} aria-current={!preview ? 'page' : undefined} to="/grading/policy"><SlidersHorizontal size={17}/>Grading policy</Link>
+      <div className={s.toolRow}><nav className={s.nav} aria-label="Course tools"><Link className={policy ? s.active : ''} aria-current={policy ? 'page' : undefined} to="/grading/policy"><SlidersHorizontal size={17}/>Grading policy</Link>
+        <Link className={!preview && !policy ? s.active : ''} aria-current={!preview && !policy ? 'page' : undefined} to="/grading"><ClipboardList size={17}/>Gradebook</Link>
         <Link className={preview ? s.active : ''} aria-current={preview ? 'page' : undefined} to={'/grading/preview/' + studentId}><Eye size={18}/>Student preview</Link></nav>
+        <label className={s.rationaleSwitch}><input type="checkbox" role="switch" checked={rationale} onChange={toggleRationale}/>Design rationale</label></div>
       <main id="main" key={resetKey} tabIndex={-1}><Outlet/></main>
       <footer className={s.footer}><span><BookOpen size={15}/>{course.code} · Course workspace</span><button onClick={() => setConfirm(true)}><RotateCcw size={14}/>Reset demo data</button></footer>
       <div role="status" className={s.small}>{notice}</div>

@@ -3,13 +3,14 @@ import { Calculator, ChartPie, Check, ChevronRight, CircleAlert, Equal, Eye, Git
 import { Link } from 'react-router-dom'
 import { categories, type Category, type GradePolicy } from '../domain/types'
 import { calculateGrade, letterGrade, studentRows, validWeights, weightTotal } from '../domain/grades'
-import { assignments, gradeRecords, students } from '../fixtures/course'
+import { assignments, students } from '../fixtures/course'
+import { Rationale } from './Rationale'
 import { useDemo } from '../store/demo'
 import { ConfirmDialog, StudentSelect } from '../app/components'
 import s from '../app/ui.module.css'
 
 function Sample() {
-  const { draft, released, studentId, selectStudent } = useDemo()
+  const { draft, released, studentId, selectStudent, records: gradeRecords } = useDemo()
   const rows = studentRows(studentId, assignments, gradeRecords, 'proposed')
   const result = calculateGrade(rows, draft)
   const baseline = calculateGrade(rows, released).total
@@ -62,6 +63,7 @@ export function Policy() {
   const dropLimit = assignments.filter(a => a.category === dropCategory).length - 1
   return <>
     <div className={s.pageTitle}><h2>Grading policy</h2><p>Set the rules for course grades and see how they affect a student’s total.</p></div>
+    <Rationale id="G1"/>
     <div className={s.columns}><div className={s.stack}>
       <section className={s.card}><div className={s.titleGroup}><span className={s.iconTile}><ChartPie size={20}/></span><div><h3>Category weights</h3><p>Allocate the course grade across assignment groups.</p></div></div>
         <div className={s.weightSummary}><div><strong>Total weight</strong><span aria-live="polite" className={valid ? s.valid : s.invalid}>{valid ? <Check size={14}/> : <CircleAlert size={14}/>} {Number(sum.toFixed(2))}% of 100%</span></div>

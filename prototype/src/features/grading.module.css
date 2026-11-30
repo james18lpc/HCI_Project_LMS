@@ -1,0 +1,40 @@
+.panel,.settings,.editCard { border: 1px solid var(--line); border-radius: .9rem; background: #fff; box-shadow: 0 2px 5px #28213e05; }
+.panel { overflow: hidden; min-width: 0; }
+.settings,.sectionHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.1rem 1.4rem; }
+.settings { margin-bottom: 1.1rem; }
+.settings h3,.sectionHead h3,.editCard h3 { font-size: 1.13rem; letter-spacing: -.025em; }
+.sectionHead { background: #fcfbfd; }
+.label,.checks legend { font-size: .88rem; color: #423c4d; font-weight: 600; }
+.label { display: grid; gap: .3rem; min-width: 0; }
+.label input,.label textarea,.label select,.mark input { min-width: 0; color: var(--ink); background: #fff; font: inherit; font-weight: 400; font-size: .93rem; padding: .5rem .62rem; border: 1px solid #c9c5d2; border-radius: .45rem; }
+.label select { max-width: 100%; }.label textarea { resize: vertical; }
+.inline,.checks label { display: inline-flex; align-items: center; gap: .42rem; font-size: .88rem; color: #524c5c; }
+.inline input,.checks input { accent-color: var(--accent); width: 1rem; height: 1rem; }
+.visible,.held { display: inline-flex; align-items: center; gap: .38rem; padding: .17rem .6rem; border-radius: 2rem; font-size: .8rem; font-weight: 600; }
+.visible { background: #e8f3ed; color: #345f49; }
+.held { background: #f6eddd; color: #765421; }
+.assignmentLink,.back { display: inline-flex; align-items: center; gap: .35rem; font-weight: 620; text-decoration: none; }
+.assignmentLink:hover,.back:hover { text-decoration: underline; }
+.back { font-size: .85rem; margin-bottom: .55rem; }
+.evidence { display: flex; align-items: baseline; gap: .7rem; font-size: .88rem; padding: .7rem .9rem; border-left: 3px solid #a796c2; border-radius: .25rem; background: #f2eff8; color: #504362; margin: 0 0 1rem; }
+.evidence > strong { background: #e7dff2; border-radius: .35rem; padding: .05rem .36rem; }.evidence b { font-weight: 620; }.evidence small { color: #62546e; }
+.editCard,.formBody,.form,.sidebar { display: grid; gap: .9rem; min-width: 0; }
+.sidebar { width: 100%; align-content: start; }
+.editCard,.formBody,.inset { padding: 1.15rem 1.35rem; }
+.editCard > button,.formBody > button { justify-self: start; }
+.editCard .evidence,.formBody .evidence { margin: 0; }
+.mark,.gradeField,.subtotal,.buttons,.criterion { display: flex; align-items: center; gap: .65rem; }
+.mark { border-bottom: 1px solid var(--line); padding-bottom: .65rem; font-size: .94rem; }
+.mark span:first-child { flex: 1; }.mark span:last-child { width: 3.1rem; color: var(--muted); }.mark input,.gradeField input { width: 5.3rem; }
+.gradeField,.criterion { align-items: flex-end; flex-wrap: wrap; }.gradeField > span { align-self: end; margin-bottom: .4rem; }
+.criterion > label:first-child { flex: 1 1 10rem; }.criterion > label:nth-child(2) { width: 7.2rem; }
+.subtotal { justify-content: space-between; color: #51416a; font-size: .9rem; }
+.buttons { flex-wrap: wrap; }
+.checks { margin: 0; padding: 0; border: 0; display: grid; gap: .35rem; }.checks legend { margin-bottom: .4rem; }
+.history,.reviewList { margin: 0; padding: 0; list-style: none; font-size: .88rem; overflow-wrap: anywhere; }
+.history li,.reviewList li { padding: .4rem 0; }.history time { color: var(--muted); font-size: .8rem; }
+.history summary { color: var(--accent); cursor: pointer; font-weight: 600; }.history ul { padding-left: 1rem; }
+.reviewList { max-height: 45vh; overflow-y: auto; }.reviewList p { white-space: pre-wrap; }
+@media (max-width: 680px) {
+  .settings,.sectionHead,.formBody,.editCard { padding: 1rem; }.settings > label { width: 100%; }.sectionHead { gap: .4rem; }
+}

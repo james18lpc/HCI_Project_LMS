@@ -24,6 +24,8 @@ export type Assignment = {
   due: string
 }
 export type Score = { points: number; adjustment: number }
+export type Rubric = { name: string; criteria: { name: string; possible: number }[] }
+export type ScoreSource = 'entered' | 'rubric' | 'override'
 export type GradeRecord = {
   studentId: string
   assignmentId: string
@@ -31,6 +33,8 @@ export type GradeRecord = {
   releasedScore: Score | null
   draftComment: string
   releasedComment: string
+  marks?: (number | null)[]
+  source?: ScoreSource
 }
 export type Student = { id: string; name: string; group: number }
 export type ScheduleItem = {
