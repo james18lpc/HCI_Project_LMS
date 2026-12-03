@@ -4,7 +4,7 @@ import { students } from '../fixtures/course'
 import s from './ui.module.css'
 
 export function Brand() {
-  return <div className={s.brand}><span className={s.brandMark}><Layers size={22} strokeWidth={2.4}/></span>Course Hub</div>
+  return <div className={s.brand}><span className={s.brandMark}><Layers size={22} strokeWidth={2.4}/></span>Teaching Tar Heels</div>
 }
 
 export function StudentSelect({ value, onChange, label = 'Sample student' }: { value: string; onChange: (id: string) => void; label?: string }) {

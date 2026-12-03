@@ -1,7 +1,7 @@
 import { shiftDate } from '../domain/schedule'
 import type { Assignment, Category, GradePolicy, GradeRecord, ScheduleItem, Student } from '../domain/types'
 
-export const course = { code: 'DES 410', name: 'Interaction Design Studio', term: 'Fall 2026', instructor: 'Alex Rivera' }
+export const course = { code: 'COMP 790', name: 'Topics in Computer Science', term: 'Fall 2026', instructor: 'Alex Rivera' }
 export const teachingAssistants = ['Emery Shaw', 'Lina Ortiz', 'Noah Chen']
 export const rubrics = [
   { id: 'design', name: 'Design critique', criteria: [{ name: 'Evidence', possible: 30 }, { name: 'Iteration', possible: 40 }, { name: 'Communication', possible: 30 }] },

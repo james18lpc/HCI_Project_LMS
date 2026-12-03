@@ -1,6 +1,6 @@
-# Course Hub prototype
+# Teaching Tar Heels prototype
 
-Course Hub is a front-end LMS prototype for course staff. It runs locally with mock course data. Setup requires Node.js 20 or newer and npm. The prototype runs without a backend, Canvas account, or API keys.
+Teaching Tar Heels is a front-end LMS prototype for course staff. It runs locally with mock data for a fictional section of COMP 790, Topics in Computer Science. Setup requires Node.js 20 or newer and npm. The prototype runs without a backend, Canvas account, or API keys.
 
 ## Start the app
 

@@ -1,8 +1,8 @@
 export const categories = [
-  { id: 'studio', name: 'Studio projects', color: '#7867ba' },
+  { id: 'studio', name: 'Studio projects', color: '#4b9cd3' },
   { id: 'exercises', name: 'Exercises', color: '#579890' },
   { id: 'midterms', name: 'Midterms', color: '#c68b50' },
-  { id: 'final', name: 'Final exam', color: '#7498c2' },
+  { id: 'final', name: 'Final exam', color: '#315779' },
 ] as const
 
 export type Category = typeof categories[number]['id']
