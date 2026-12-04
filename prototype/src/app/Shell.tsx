@@ -21,7 +21,10 @@ export function Shell() {
   const inbox = pathname === '/inbox'
   const gradebook = pathname === '/grading' || pathname.startsWith('/grading/assignments/')
   return <>
-    <a href="#main" className={s.skip}>Skip to workspace</a>
+    <a href="#main" className={s.skip} onClick={event => {
+      event.preventDefault()
+      document.getElementById('main')?.focus()
+    }}>Skip to workspace</a>
     <header className={s.top}><div className={s.topInner}><Brand/><span className={s.workspace}>Faculty workspace</span>
       <div className={s.profile}><span><strong>{course.instructor}</strong><small>Instructor</small></span><b aria-hidden="true">AR</b></div>
     </div></header>

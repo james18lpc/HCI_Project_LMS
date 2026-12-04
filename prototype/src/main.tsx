@@ -1,6 +1,6 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Shell } from './app/Shell'
 import { Policy } from './features/Policy'
 import { Preview, StudentRoute } from './features/StudentGrades'
@@ -14,7 +14,7 @@ window.addEventListener('storage', event => {
   if (event.key === useDemo.persist.getOptions().name) void useDemo.persist.rehydrate()
 })
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><Routes>
+createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><Routes>
   <Route element={<Shell/>}>
     <Route path="/grading" element={<Gradebook/>}/>
     <Route path="/grading/assignments/:assignmentId" element={<AssignmentGrading/>}/>
@@ -27,4 +27,4 @@ createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRo
   <Route path="/student/:studentId/grades" element={<StudentRoute/>}/>
   <Route path="/student/schedule" element={<StudentSchedule/>}/>
   <Route path="*" element={<Navigate replace to="/grading/policy"/>}/>
-</Routes></BrowserRouter></React.StrictMode>)
+</Routes></HashRouter></React.StrictMode>)
