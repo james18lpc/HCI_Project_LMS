@@ -1,14 +1,14 @@
 % !TEX program = xelatex
 % =============================================================================
-%  When Canvas Fails Instructors -- poster, exactly 48 in wide x 35 in tall
+%  When Canvas Fails Instructors -- poster, 48 in wide x 35 in tall
+%  Layout follows the department poster template (four columns, Carolina-blue
+%  section bars, Arial, navy footer).
 %
-%  Build:   xelatex poster.tex   (run twice so panel heights settle)
-%           Overleaf: Menu > Settings > Compiler > XeLaTeX
-%  Fonts:   Inter + DejaVu Sans Mono; falls back to Fira Sans, then TeX Gyre Heros.
-%  Images:  figures/*.png are 2x screenshots of the Teaching Tar Heels prototype;
-%           figures/extra/ holds alternates if you want to swap a panel.
+%  Build:   xelatex poster.tex      (Overleaf: Menu > Settings > Compiler > XeLaTeX)
+%  Fonts:   Arial if installed, otherwise Liberation Sans, Arimo or TeX Gyre Heros.
+%  Images:  figures/*.png (prototype screenshots, UNC logo); figures/extra/ has
+%           alternate screenshots.
 %
-%  >>> Fill in the team names in "Poster metadata" below. <<<
 % =============================================================================
 \documentclass{article}
 
@@ -22,489 +22,378 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc}
-\usepackage[most]{tcolorbox}
-\tcbuselibrary{poster}
-\usepackage{tabularx,array,colortbl}
+\usetikzlibrary{arrows.meta,shapes.geometric,calc}
+\usepackage{enumitem}
+\usepackage{array,tabularx,booktabs,colortbl}
 \usepackage{ragged2e}
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{1in}
+\setlength{\TPVertModule}{1in}
+\textblockorigin{0in}{0in}
 \graphicspath{{figures/}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
 % ----------------------------------------------------------------------------
-%  Poster metadata  (edit me)
+%  Poster metadata (edit me)
 % ----------------------------------------------------------------------------
-\newcommand{\PosterTitle}{When Canvas Fails Instructors}
-\newcommand{\PosterSubtitle}{Why instructors work around Canvas, and a prototype that redesigns where it breaks}
+\newcommand{\PosterTitle}{When Canvas Fails Instructors: A Thematic Analysis\\
+  of Instructor Workflows in Learning Management Systems}
 \newcommand{\PosterAuthors}{Ibrahim Alam, Kayla Casey, Rohit Pai, Kin Yau James Wong}
-\newcommand{\PosterAffiliation}{UNC Chapel Hill \enspace·\enspace COMP 790 final project \enspace·\enspace Fall 2026}
+\newcommand{\PosterDept}{Department of Computer Science, University of North Carolina at Chapel Hill}
+\newcommand{\PosterCourse}{COMP 790}
 
 % ----------------------------------------------------------------------------
-%  Fonts (Inter -> Fira Sans -> TeX Gyre Heros); every face is checked first
+%  Font: Arial, or the closest match that is installed
 % ----------------------------------------------------------------------------
-\defaultfontfeatures{Ligatures=TeX}
-\newcommand{\PosterSans}{Inter}
-\IfFontExistsTF{\PosterSans}{}{%
-  \IfFontExistsTF{Fira Sans}{\renewcommand{\PosterSans}{Fira Sans}}%
-                            {\renewcommand{\PosterSans}{TeX Gyre Heros}}}
-\IfFontExistsTF{\PosterSans\space Bold}{%
-  \IfFontExistsTF{\PosterSans\space Italic}{%
-    \setmainfont{\PosterSans}[BoldFont={\PosterSans\space Bold},
-                              ItalicFont={\PosterSans\space Italic}]}%
-    {\setmainfont{\PosterSans}[BoldFont={\PosterSans\space Bold}]}}%
-  {\setmainfont{\PosterSans}}
-\IfFontExistsTF{\PosterSans\space SemiBold}
-  {\newfontfamily\SemiBold{\PosterSans\space SemiBold}}
-  {\newcommand{\SemiBold}{\bfseries}}
-\IfFontExistsTF{Inter Display ExtraBold}
-  {\newfontfamily\Display{Inter Display}[BoldFont={Inter Display ExtraBold}]}
-  {\IfFontExistsTF{\PosterSans\space ExtraBold}
-    {\newfontfamily\Display{\PosterSans}[BoldFont={\PosterSans\space ExtraBold}]}
-    {\newcommand{\Display}{}}}
-\IfFontExistsTF{DejaVu Sans Mono}
-  {\setmonofont{DejaVu Sans Mono}[Scale=0.92]}
-  {\setmonofont{Latin Modern Mono}}
+\newcommand{\PosterFont}{TeX Gyre Heros}
+\IfFontExistsTF{Arimo}{\renewcommand{\PosterFont}{Arimo}}{}
+\IfFontExistsTF{Liberation Sans}{\renewcommand{\PosterFont}{Liberation Sans}}{}
+\IfFontExistsTF{Arial}{\renewcommand{\PosterFont}{Arial}}{}
+\setmainfont{\PosterFont}
 
 \newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
-\newcommand{\bodyfont}{\fs{25pt}{32pt}}
-\newcommand{\panelfont}{\fs{22pt}{28.5pt}}
-\newcommand{\smallfont}{\fs{20pt}{25.5pt}}
-\newcommand{\tinyfont}{\fs{17.5pt}{22pt}}
-\newcommand{\reffont}{\fs{17.5pt}{22pt}}
-\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\bodysize}{\fs{28pt}{33.5pt}}
+\newcommand{\panelsize}{\fs{26pt}{31pt}}
+\newcommand{\tablesize}{\fs{24pt}{28.5pt}}
+\newcommand{\captionsize}{\fs{22pt}{26.5pt}}
+\newcommand{\refsize}{\fs{21pt}{24.5pt}}
 
 % ----------------------------------------------------------------------------
-%  Colours (from the prototype's own stylesheet)
+%  Template colours
 % ----------------------------------------------------------------------------
 \definecolor{Navy}{HTML}{13294B}
-\definecolor{Accent}{HTML}{215B85}
-\definecolor{Carolina}{HTML}{4B9CD3}
-\definecolor{CarolinaLight}{HTML}{A9D3EE}
-\definecolor{BlueSurface}{HTML}{E7F2FA}
-\definecolor{Line}{HTML}{D2E1EC}
-\definecolor{Muted}{HTML}{485D71}
-\definecolor{PageBg}{HTML}{EDF3F8}
-\definecolor{HeadTile}{HTML}{1D3A63}
-\definecolor{AmberBg}{HTML}{F6EAD8}
-\definecolor{AmberInk}{HTML}{7A5420}
-\definecolor{GreenBg}{HTML}{E2F0E8}
-\definecolor{GreenInk}{HTML}{2D6A4D}
+\definecolor{Carolina}{HTML}{7BAFD4}
+\definecolor{Body}{HTML}{222222}
+\definecolor{Gray}{HTML}{555555}
+\definecolor{RuleGray}{HTML}{BFBFBF}
 
 % ----------------------------------------------------------------------------
 %  Building blocks
 % ----------------------------------------------------------------------------
-\newlength{\bandheight}\setlength{\bandheight}{4.3in}
-
-% numbered section heading
-\newcommand{\sectionhead}[2]{%
-  \begin{tikzpicture}[baseline=(t.base)]
-    \node[circle,fill=Navy,text=white,minimum size=0.8in,inner sep=0pt,
-          font=\Display\bfseries\fs{36pt}{36pt}] (n) {#1};
-    \node[anchor=west,text=Navy,inner sep=0pt,
-          font=\Display\bfseries\fs{46pt}{50pt}] (t) at ([xshift=0.25in]n.east) {#2};
-  \end{tikzpicture}\par\vspace{0.3in}}
-
-% chips
-\newcommand{\chip}[3]{\tikz[baseline=(c.base)]\node[fill=#1,text=#2,rounded corners=0.08in,
-  inner xsep=0.1in,inner ysep=0.055in,font=\SemiBold\fs{17.5pt}{17.5pt}] (c) {\strut #3};}
-\newcommand{\theme}[1]{\chip{Navy}{white}{T#1}}
-\newcommand{\feat}[1]{\chip{white}{Accent}{#1}}
-\newcommand{\canvastoday}{\chip{AmberBg}{AmberInk}{Canvas today}}
-\newcommand{\ourdesign}{\chip{GreenBg}{GreenInk}{Our redesign}}
-\newcommand{\rf}[1]{{\color{Muted}\,[#1]}}
-\newcommand{\who}[1]{{\upshape\color{Muted}\,— #1}}
-\newcommand{\thead}[1]{\textcolor{Muted}{\SemiBold #1}}
-
-% check mark drawn with TikZ (not every font has U+2713)
-\newcommand{\tick}{\tikz[baseline=-0.05em,x=1em,y=1em]\draw[GreenInk,line width=0.12em,
-  line cap=round,line join=round] (0.05,0.34) -- (0.3,0.08) -- (0.8,0.66);}
-
-% support meter: sessions with evidence, out of 7
-\newcommand{\support}[1]{%
-  \begin{tikzpicture}[baseline=-0.55ex,x=1in,y=1in]
-    \foreach \i in {1,...,7}{%
-      \ifnum\i>#1\relax \fill[Line,rounded corners=1.5pt] ({(\i-1)*0.18},-0.075) rectangle ++(0.13,0.15);
-      \else \fill[Carolina,rounded corners=1.5pt] ({(\i-1)*0.18},-0.075) rectangle ++(0.13,0.15); \fi}
-  \end{tikzpicture}\enspace{\SemiBold\fs{18pt}{18pt}#1/7}}
-
-% screenshot with a thin rounded frame, top-aligned
-\newsavebox{\shotbox}
-\newcommand{\shot}[2][]{%
-  \sbox{\shotbox}{\includegraphics[#1]{#2}}%
-  \begin{tikzpicture}[baseline={(0,\ht\shotbox)}]
-    \begin{scope}
-      \clip[rounded corners=0.1in] (0,0) rectangle (\wd\shotbox,\ht\shotbox);
-      \node[inner sep=0pt,anchor=south west] at (0,0) {\usebox{\shotbox}};
-    \end{scope}
-    \draw[Line,line width=1.6pt,rounded corners=0.1in] (0,0) rectangle (\wd\shotbox,\ht\shotbox);
-  \end{tikzpicture}}
-
-% enrollment bar on a log scale (5 .. 1000 students)
-\newcommand{\enroll}[3]{%
-  \begin{tikzpicture}[baseline=-0.6ex,x=1in,y=1in]
-    \pgfmathsetmacro{\a}{1.15*(ln(#1)-ln(5))/(ln(1000)-ln(5))}
-    \pgfmathsetmacro{\b}{1.15*(ln(#2)-ln(5))/(ln(1000)-ln(5))}
-    \draw[Line,line width=3pt,line cap=round] (0,0) -- (1.15,0);
-    \draw[Carolina,line width=12pt,line cap=round] (\a,0) -- (\b,0);
-  \end{tikzpicture}\enspace #3}
-
-% workflow panel
-\newtcolorbox{wfpanel}[3][]{enhanced,colback=white,colframe=Line,boxrule=1.4pt,arc=0.14in,
-  left=0.28in,right=0.28in,top=0.26in,bottom=0.26in,
-  colbacktitle=BlueSurface,coltitle=Navy,titlerule=0pt,
-  toptitle=0.13in,bottomtitle=0.13in,lefttitle=0.28in,righttitle=0.22in,
-  fonttitle=\SemiBold\fs{27pt}{32pt},title={#2\hfill#3},
-  fontupper=\panelfont\color{Navy}\RaggedRight\nohyph,nobeforeafter,#1}
-
-% multi-line label that is safe inside TikZ nodes
-\newcommand{\stack}[1]{{\renewcommand{\arraystretch}{1}\begin{tabular}[t]{@{}c@{}}#1\end{tabular}}}
-
-% header statistic tile
-\newcommand{\headstat}[2]{%
-  \begin{tikzpicture}
-    \node[fill=HeadTile,rounded corners=0.18in,minimum width=3.7in,minimum height=2.55in,
-          align=center,text=white,inner sep=0.12in]
-      {{\Display\bfseries\fs{76pt}{80pt}#1}\\[0.14in]{\fs{23pt}{28pt}\color{CarolinaLight}\stack{#2}}};
-  \end{tikzpicture}}
-
-% statistic tile in section 1 (2 x 2 grid)
-\newcommand{\stat}[3]{%
-  \begin{tcolorbox}[enhanced,width=\dimexpr0.5\linewidth-0.14in\relax,equal height group=stats,
-    colback=BlueSurface,colframe=BlueSurface,arc=0.12in,boxrule=0pt,left=0.22in,right=0.16in,
-    top=0.14in,bottom=0.16in,nobeforeafter,valign=top,fontupper=\RaggedRight\nohyph]
-    {\Display\bfseries\fs{64pt}{66pt}\color{Accent}#1\par}\vspace{0.12in}
-    {\fs{21pt}{26pt}\color{Navy}#2\par}\vspace{0.1in}{\fs{16.5pt}{19pt}\color{Muted}#3\par}
-  \end{tcolorbox}}
-
-% research question line
-\newcommand{\rqitem}[2]{\par\noindent\chip{Navy}{white}{RQ#1}\enspace
-  \parbox[t]{\dimexpr\linewidth-1.05in\relax}{\RaggedRight\nohyph #2}\par\vspace{0.13in}}
-
-% one theme row in section 3
-\newcommand{\themerow}[6][\par\vspace{0.2in}{\color{Line}\rule{\linewidth}{1.2pt}}\par\vspace{0.2in}]{%
+% section bar: Carolina-blue band with a centred navy heading
+\newcommand{\sectionbar}[1]{%
   \par\noindent
-  \begin{minipage}[t]{2.05in}\vspace{0pt}
-    \theme{#2}\par\vspace{0.1in}\support{#3}
-  \end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-2.05in\relax}\vspace{0pt}\RaggedRight\nohyph
-    {\SemiBold\fs{25pt}{31pt}#4\par}\vspace{0.08in}
-    {\fs{21.5pt}{27pt}\itshape\color{Accent}“#5”\who{#6}\par}
-  \end{minipage}#1}
+  \tikz\node[fill=Carolina,minimum width=\linewidth,minimum height=1.4in,inner sep=0pt,
+             outer sep=0pt,text=Navy,font=\fs{48pt}{56pt}\bfseries]{#1};%
+  \par\vspace{0.32in}}
 
-% one row of the evaluation trace: theme, promise, code location, test name
-\newcommand{\evalrow}[4]{%
-  \par\noindent
-  \begin{minipage}[t]{0.85in}\vspace{0pt}\theme{#1}\end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-0.85in\relax}\vspace{0pt}
-    {\SemiBold\fs{20pt}{25pt}#2}\hfill{\ttfamily\fs{14.5pt}{25pt}\color{Muted}#3}\par\vspace{0.03in}
-    {\fs{17pt}{21.5pt}\tick\enspace\itshape\color{Accent}“#4”\par}
-  \end{minipage}\par\vspace{0.08in}{\color{Line}\rule{\linewidth}{1.2pt}}\par\vspace{0.08in}}
+% section body: inset 0.2 in like the template's text boxes
+\newenvironment{sbody}
+  {\par\noindent\hspace*{0.2in}\begin{minipage}[t]{\dimexpr\linewidth-0.3in\relax}\bodysize\color{Body}\RaggedRight}
+  {\end{minipage}\par}
 
-% reference entry
-\newcommand{\refitem}[2]{\par\noindent\hangindent=0.62in\makebox[0.62in][l]{\SemiBold #1}#2\par\vspace{0.04in}}
+\setlist[itemize]{label=\textbullet,leftmargin=0.42in,labelsep=0.17in,itemsep=0.17in,
+                  topsep=0pt,parsep=0pt,partopsep=0pt}
 
-% answer to a research question
-\newcommand{\rqanswer}[2]{\par\noindent\chip{BlueSurface}{Accent}{RQ#1}\enspace
-  \parbox[t]{\dimexpr\linewidth-1.05in\relax}{\fs{24.5pt}{30.5pt}\RaggedRight\nohyph #2}\par\vspace{0.2in}}
+% screenshot with a thin grey frame
+\newcommand{\shot}[2][]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1.5pt}%
+  \fcolorbox{RuleGray}{white}{\includegraphics[#1]{#2}}}}
 
-% fill a fixed-height poster box so \vfill spreads its content evenly
-\newenvironment{spread}{\begin{minipage}[t][\tcbtextheight][s]{\linewidth}}{\end{minipage}}
+% figure / table caption
+\newcommand{\figcap}[2]{\par\vspace{0.16in}%
+  {\centering\captionsize\color{Gray}\textbf{#1}\ #2\par}}
 
-% numbered takeaway
-\newcommand{\lesson}[2]{\par\noindent
-  \begin{minipage}[t]{0.68in}\vspace{0pt}{\Display\bfseries\fs{40pt}{40pt}\color{Carolina}#1}\end{minipage}%
-  \begin{minipage}[t]{\dimexpr\linewidth-0.68in\relax}\vspace{0.04in}\RaggedRight\nohyph
-    {\fs{26pt}{32.5pt}#2\par}
-  \end{minipage}\par\vspace{0.28in}}
+% research question
+\newcommand{\rqline}[2]{\par\noindent
+  \begin{minipage}[t]{1.45in}\bodysize\bfseries\color{Navy}#1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-1.45in\relax}\RaggedRight\bodysize\bfseries\color{Navy}#2\end{minipage}%
+  \par}
+
+% divider between research questions (template: 1.5 pt grey rule)
+\newcommand{\rqsep}{\par\vspace{0.2in}\noindent\hspace*{1.45in}{\color{RuleGray}\rule{\dimexpr\linewidth-1.45in\relax}{1.5pt}}\par\vspace{0.2in}}
+
+% quotation bullet
+\newcommand{\quoteitem}[2]{\item \textit{“#1”} {\color{Gray}— #2}}
+
+% table header cell
+\newcommand{\thd}[1]{\textcolor{Navy}{\bfseries #1}}
 
 % ----------------------------------------------------------------------------
 \begin{document}
-\begin{tcbposter}[
-  coverage={spread,interior style={fill=PageBg},top=0.34in,bottom=0.45in,left=0.5in,right=0.5in,
-    underlay={%
-      \fill[Navy] (frame.north west) rectangle ([yshift=-\bandheight]frame.north east);
-      \fill[Carolina] ([yshift=-\bandheight]frame.north west)
-                      rectangle ([yshift=-\bandheight-0.14in]frame.north east);}},
-  poster={showframe=false,columns=4,rows=1,colspacing=0.6in,rowspacing=0.5in},
-  boxes={enhanced,colback=white,colframe=Line,boxrule=1.6pt,arc=0.2in,
-         left=0.42in,right=0.42in,top=0.36in,bottom=0.36in,
-         fontupper=\bodyfont\color{Navy}\RaggedRight\nohyph},
-]
+\begin{tikzpicture}[remember picture,overlay,x=1in,y=-1in,
+                    shift={(current page.north west)}]
 
 % =============================== HEADER =====================================
-\posterbox[blankest,height=3.62in,valign=center,fontupper=\color{white}]
-  {name=header,column=1,span=4,below=top}{%
-  \begin{minipage}[c]{29in}
-    {\Display\bfseries\fs{106pt}{112pt}\PosterTitle\par}
-    \vspace{0.16in}
-    {\fs{40pt}{48pt}\color{CarolinaLight}\PosterSubtitle\par}
-    \vspace{0.28in}
-    {\SemiBold\fs{33pt}{40pt}\PosterAuthors}%
-    {\fs{29pt}{40pt}\color{CarolinaLight}\quad\PosterAffiliation}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{16in}\raggedleft
-    \headstat{8}{instructors\\7 interviews}\hspace{0.18in}%
-    \headstat{7–800}{students\\per course}\hspace{0.18in}%
-    \headstat{7}{cross-case\\themes}\hspace{0.18in}%
-    \headstat{3}{workflows\\rebuilt}
-  \end{minipage}%
-}
+\IfFileExists{figures/unc-logo.png}{%
+  \node[anchor=north west,inner sep=0pt] at (0.9,0.95) {\includegraphics[width=9.3in]{unc-logo}};}{}
+\node[anchor=north,inner sep=0pt] at (24,0.6) {\begin{minipage}[t]{27in}\centering
+  {\fs{64pt}{72pt}\bfseries\color{Navy}\PosterTitle\par}
+  \vspace{0.22in}
+  {\fs{32pt}{38pt}\color{Navy}\PosterAuthors\par}
+  \vspace{0.1in}
+  {\fs{22pt}{26pt}\color{Gray}\PosterDept\par}
+\end{minipage}};
+\draw[RuleGray,line width=2pt] (0.75,4.3) -- (47.25,4.3);
+
+% =============================== FOOTER =====================================
+\fill[Navy] (0,33.85) rectangle (48,35);
+\node[anchor=west,inner sep=0pt,text=white,font=\fs{28pt}{32pt}] at (0.9,34.425) {\PosterDept};
+\node[anchor=east,inner sep=0pt,text=white,font=\fs{28pt}{32pt}] at (47.1,34.425) {\PosterCourse};
+
+\end{tikzpicture}
 
 % =============================== COLUMN 1 ===================================
-\posterbox{name=problem,column=1,below=header,yshift=-0.42in}{%
-  \sectionhead{1}{Problem: features ≠ fit}
-  Instructors build the course students see. One Canvas must serve a \mbox{7-person} seminar
-  and an \mbox{800-person} intro course.
+\begin{textblock*}{10.5in}(0.75in,4.85in)
+\sectionbar{Problem}
+\begin{sbody}
+\begin{itemize}
+  \item Canvas is core teaching infrastructure; instructors build the course students see.
+  \item Canvas tops four LMSs on features (score 0.96) [1].
+  \item Its usability scores are middling: SUS 62.2 from students [2] and 68.9 from faculty [3].
+  \item Instructors report trouble with quizzes, groups, rubrics, and terminology [3, 5].
+\end{itemize}
+\end{sbody}
 
-  \vspace{0.28in}
-  \stat{0.96}{Canvas feature score, best of four LMSs (416 functions)}{Abid et al.\ 2024 [1]}\hfill
-  \stat{62.2}{student SUS for Canvas (n = 50); Blackboard 65.1, n.s.}{Gumasing et al.\ 2022 [2]}\par
-  \vspace{0.22in}
-  \stat{68.9}{faculty SUS for Canvas (n = 10), just above the 68 average}{Abdulquadir et al.\ 2023 [3]}\hfill
-  \stat{24/35}{instructors, mostly new to Canvas, reported difficulties}{Chen et al.\ 2021 [4]}
+\vspace{0.45in}
+\sectionbar{Research Questions}
+\begin{sbody}
+\rqline{RQ1}{How do instructors divide work between Canvas and other tools?}
+\rqsep
+\rqline{RQ2}{Which workflows create friction, and why do instructors work around them?}
+\rqsep
+\rqline{RQ3}{How does course structure change what instructors need?}
+\rqsep
+\rqline{RQ4}{What design requirements follow for a flexible, human-centered LMS?}
+\end{sbody}
 
-  \vspace{0.3in}
-  \begin{tcolorbox}[enhanced,colback=BlueSurface,colframe=Carolina,boxrule=0pt,leftrule=0.09in,
-    arc=0.06in,left=0.28in,right=0.25in,top=0.18in,bottom=0.18in,
-    fontupper=\bodyfont\color{Navy}\RaggedRight\nohyph]
-    {\SemiBold The gap.} Studies rate features and usability, not why instructors work around
-    Canvas or what it costs students.
-  \end{tcolorbox}
+\vspace{0.45in}
+\sectionbar{Thematic Analysis}
+\begin{sbody}
+\begin{itemize}
+  \item 7 semi-structured interviews (15--20 min) with 8 instructors (Table 1).
+  \item Topics: course setup, assignments, grading, communication, integrity, other tools, and AI.
+  \item 11 first-pass codes, merged into 16 code groups, then 7 cross-interview themes [4].
+\end{itemize}
+\vspace{0.35in}
+{\fs{22.5pt}{27pt}\setlength{\tabcolsep}{0.09in}\renewcommand{\arraystretch}{1.3}%
+\arrayrulecolor{RuleGray}\setlength{\heavyrulewidth}{2pt}\setlength{\lightrulewidth}{1.2pt}%
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{Navy}}l >{\RaggedRight}X l l@{}}
+\toprule
+\thd{ID} & \thd{Course} & \thd{Size; staff} & \thd{Other tools}\\
+\midrule
+P1     & Theoretical CS     & 18; half-time TA & website, Gradescope \\
+P2     & Grad CS seminar    & 7; no TA         & website \\
+P3     & Grad CS seminar    & 10--28; no TA    & Drive, other tools \\
+P4     & Intro probability  & 80; TA, grader   & Gradescope \\
+P5     & Discrete math      & 30; grader       & Gradescope \\
+P6, P7 & Intro CS           & 800; large staff & Gradescope, LearnWithAI \\
+P8     & Intro statistics   & 10--90; no TA    & WebAssign \\
+\bottomrule
+\end{tabularx}}
+\figcap{Table 1.}{Interview corpus; P6 and P7 co-teach one course.}
+\end{sbody}
 
-  \vspace{0.3in}
-  \rqitem{1}{How is work split between Canvas and other tools?}
-  \rqitem{2}{Which workflows cause friction, and why are they worked around?}
-  \rqitem{3}{How does course structure change instructors' needs?}
-  \rqitem{4}{What design requirements follow?}
-}
-
-\posterbox{name=method,column=1,between=problem and bottom}{\begin{spread}%
-  \sectionhead{2}{Interviews + thematic analysis}
-  Seven semi-structured interviews (15–20 min) with eight instructors at one university,
-  recruited through our networks.
-
-  \vfill
-  {\fs{22pt}{27.5pt}
-  \renewcommand{\arraystretch}{1.95}
-  \begin{tabularx}{\linewidth}{@{}>{\SemiBold}l X l l@{}}
-    \thead{Who} & \thead{Course} & \thead{Students} & \thead{Beyond Canvas}\\[-0.04in]
-    \arrayrulecolor{Line}\hline
-    P2     & Grad CS seminar       & \enroll{7}{7}{7}         & public site \\
-    P3     & Grad CS seminar       & \enroll{10}{28}{10–28}   & Drive, others \\
-    P1     & Theoretical CS        & \enroll{18}{18}{18}      & site, Gradescope \\
-    AP     & Discrete math         & \enroll{30}{30}{30}      & Gradescope \\
-    ST     & Intro statistics      & \enroll{10}{90}{10–90}   & WebAssign \\
-    EL     & Intro probability     & \enroll{80}{80}{80}      & Gradescope \\
-    CS-A/B & Intro CS (joint)      & \enroll{800}{800}{800}   & Gradescope, LearnWithAI \\
-    \hline
-  \end{tabularx}}
-
-  \vfill
-  \begin{center}
-  \begin{tikzpicture}[x=1in,y=1in,
-      stage/.style={fill=BlueSurface,rounded corners=0.14in,minimum width=2.15in,
-                    minimum height=2.55in,align=center,inner sep=0.06in,text=Navy},
-      arr/.style={-{Latex[length=0.2in,width=0.22in]},line width=2.6pt,Carolina}]
-    \node[stage] (s1) at (0,0)   {{\Display\bfseries\fs{68pt}{68pt}7}\\[0.14in]{\tinyfont\stack{interviews,\\anonymized}}};
-    \node[stage] (s2) at (2.5,0) {{\Display\bfseries\fs{68pt}{68pt}11}\\[0.14in]{\tinyfont\stack{baseline codes,\\multi-label}}};
-    \node[stage] (s3) at (5.0,0) {{\Display\bfseries\fs{68pt}{68pt}16}\\[0.14in]{\tinyfont\stack{harmonized\\code families}}};
-    \node[stage,fill=Navy,text=white] (s4) at (7.5,0) {{\Display\bfseries\fs{68pt}{68pt}7}\\[0.14in]{\tinyfont\color{CarolinaLight}\stack{cross-case\\themes}}};
-    \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
-  \end{tikzpicture}
-  \end{center}
-  \vfill
-  {\fs{21.5pt}{27pt} Coded after Braun \& Clarke \rf{5}. Support = sessions with evidence, not
-  prevalence. EL and AP: audited summaries, never quoted.\par}
-\end{spread}}
+\vspace{0.45in}
+\sectionbar{Limitations}
+\begin{sbody}
+\begin{itemize}
+  \item Small sample: 8 instructors at one university, mostly in CS, math, and statistics.
+  \item Recalled workflows; no inter-rater reliability statistic.
+  \item Some interviewers knew participants.
+\end{itemize}
+\end{sbody}
+\end{textblock*}
 
 % =============================== COLUMN 2 ===================================
-\posterbox{name=findings,column=2,below=header,yshift=-0.42in}{%
-  \sectionhead{3}{Findings: seven themes}
-  {\SemiBold Canvas was rarely called unusable. It fell short when a workflow didn't fit the course.}
+\begin{textblock*}{11.4in}(12.15in,4.85in)
+\sectionbar{Findings}
+\begin{sbody}
+{\tablesize\setlength{\tabcolsep}{0.1in}\renewcommand{\arraystretch}{1.3}%
+\arrayrulecolor{RuleGray}\setlength{\heavyrulewidth}{2pt}\setlength{\lightrulewidth}{1.2pt}%
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{Navy}}l >{\RaggedRight}X r@{}}
+\toprule
+ & \thd{Theme} & \thd{Support}\\
+\midrule
+T1 & Canvas is a dependable hub; other tools fill gaps. & 7/7 \\
+T2 & Discoverability and setup effort decide use.     & 6/7 \\
+T3 & Grading has the most persistent issues.           & 7/7 \\
+T4 & Course context decides if a feature is useful.    & 7/7 \\
+T5 & Announcements work; team messaging is hard.       & 7/7 \\
+T6 & Workarounds can shift costs to students.          & 5/7 \\
+T7 & AI is welcome for routine work under human control. & 7/7 \\
+\bottomrule
+\end{tabularx}}
+\figcap{Table 2.}{Themes and support (sessions of 7 with evidence).}
 
-  \vspace{0.28in}
-  \themerow{1}{7}{Canvas is the hub; specialist work moves out.}
-    {Unless there's something that I can get from Canvas that I cannot get from a regular
-     static webpage, I would prefer to use the static webpage.}{P1}
-  \themerow{2}{6}{Discoverability and setup effort often decide use.}
-    {It's something that it took more than two minutes to set up, so I abandoned.}{P3}
-  \themerow{3}{7}{Grading is the most persistent mismatch.}
-    {Please ignore the fifth column. … the letter grade showing up in the fifth column is incorrect.}{ST}
-  \themerow{4}{7}{Course context decides whether a feature helps.}
-    {At a small scale, I'm sure it's fine. It works much better for smaller courses.}{CS-A}
-  \themerow{5}{7}{Broadcasts work; team and 1:1 messaging lag.}
-    {Everybody on the team can see it. There should be an inbox for that.}{CS-B}
-  \themerow{6}{5}{Workarounds help now but can cost students.}
-    {Students who missed the announcement were shocked at their grade.}{ST}
-  \themerow[\par]{7}{7}{AI is welcome for bounded chores, not judgment.}
-    {I think it's an abdication of my job, which is to provide you feedback.}{P3, on AI grading}
+\vspace{0.45in}
+\begin{center}
+\begin{tikzpicture}[x=1in,y=1in,
+    every node/.style={font=\fs{25pt}{29.5pt},align=center,text=Body},
+    box/.style={draw=Body,line width=1.6pt,rounded corners=0.13in,inner sep=0.18in,minimum height=0.95in},
+    decision/.style={draw=Body,line width=1.6pt,diamond,aspect=2.3,inner sep=0.04in,fill=blue!5},
+    arrow/.style={-{Latex[length=0.22in,width=0.2in]},line width=2pt,draw=Body},
+    lab/.style={fill=white,inner sep=0.05in,font=\fs{23pt}{27pt}}]
+  \node[box,fill=blue!5]   (need)    at (0,0)        {Instructor has a course-management need};
+  \node[decision]          (solved)  at (0,-2.2)     {Solved in\\Canvas?};
+  \node[decision]          (easy)    at (-3.1,-4.45) {Easy to\\use?};
+  \node[box,fill=green!10] (canvas)  at (-3.1,-6.7)  {Use Canvas};
+  \node[box,fill=orange!10,text width=5.3in] (outside) at (2.6,-4.45)
+       {Use outside tool or workaround\\{\fs{20pt}{24pt}(e.g., specialist tool, custom tool,\\manual process, simplified workflow)}};
+  \node[box,fill=orange!10,text width=5.3in] (costs)   at (2.6,-6.7) {Possible downstream costs\\for students};
+  \draw[arrow] (need) -- (solved);
+  \draw[arrow] (solved.west) -| node[lab,pos=0.3] {yes} (easy.north);
+  \draw[arrow] (solved.east) -| node[lab,pos=0.3] {no} (outside.north);
+  \draw[arrow] (easy) -- node[lab] {yes} (canvas);
+  \draw[arrow] (easy) -- node[lab] {no} (outside);
+  \draw[arrow] (outside) -- (costs);
+\end{tikzpicture}
+\end{center}
+\figcap{Figure 1.}{Recurring workflow pattern. Tasks that Canvas lacks, or that are hard to use there, move to outside tools.}
 
-  \vspace{0.42in}
-  {\SemiBold\fs{27pt}{32pt}Why work leaves Canvas\par}\vspace{0.24in}
-  \begin{center}
-  \begin{tikzpicture}[x=1in,y=1in,
-      every node/.style={align=center,inner sep=0.13in,rounded corners=0.12in,font=\fs{18.5pt}{23pt},
-                         minimum height=1.45in},
-      box/.style={fill=BlueSurface,text=Navy},
-      ask/.style={fill=white,draw=Carolina,line width=2pt,text=Navy,font=\fs{18.5pt}{23pt}\SemiBold},
-      bad/.style={fill=AmberBg,text=AmberInk},
-      good/.style={fill=Navy,text=white},
-      arr/.style={-{Latex[length=0.17in,width=0.19in]},line width=2.2pt,Accent},
-      lab/.style={font=\fs{18.5pt}{23pt}\itshape,text=Muted,fill=none,inner sep=0.05in,minimum height=0pt}]
-    \node[box,minimum width=2.85in]  (need) at (0,0)      {{\SemiBold Teaching need}\\scale, staffing,\\grading model};
-    \node[ask,minimum width=2.6in]   (fit)  at (3.35,0)   {Does the Canvas\\workflow fit?};
-    \node[box,minimum width=3.45in]  (stay) at (7.0,0)    {{\SemiBold Stays in Canvas}\\announcements, files,\\roster, grade visibility};
-    \node[box,minimum width=2.85in]  (out)  at (0,-2.2)   {{\SemiBold Leaves Canvas}\\other tool, workaround\\or manual process};
-    \node[bad,minimum width=2.6in]   (cost) at (3.35,-2.2) {{\SemiBold Can cost students}\\more tools, unclear\\grades, delays, privacy};
-    \node[good,minimum width=3.45in] (fix)  at (7.0,-2.2)  {{\SemiBold Our design target}\\fix the original workflow,\\not another workaround};
-    \draw[arr] (need) -- (fit);
-    \draw[arr] (fit) -- node[lab,above] {yes} (stay);
-    \draw[arr] (fit.south) -- node[lab,right,pos=0.45] {no} ++(0,-0.38) -| (out.north);
-    \draw[arr] (out) -- (cost);
-    \draw[arr] (cost) -- (fix);
-  \end{tikzpicture}
-  \end{center}
-}
+\vspace{0.45in}
+\begin{itemize}
+  \quoteitem{It's something that it took more than two minutes to set up, so I abandoned.}{P3}
+  \quoteitem{Students who missed the announcement were shocked and emailed me, and I had to tell them to ignore the total.}{P8}
+  \quoteitem{Everybody on the team can see it. There should be an inbox for that.}{P7}
+\end{itemize}
+\end{sbody}
 
-\posterbox{name=refs,column=2,between=findings and bottom}{%
-  {\SemiBold\fs{24pt}{28pt}References\par}\vspace{0.16in}
-  {\reffont\RaggedRight
-  \refitem{[1]}{A.~Abid et al. An evaluation framework and comparative analysis of the widely used learning management systems. \emph{PLOS ONE} 19(12), 2024.}
-  \refitem{[2]}{M.~J.~J. Gumasing et al. Usability evaluation of online learning management system: comparison between Blackboard and Canvas. \emph{ICIEA-Europe}, 2022.}
-  \refitem{[3]}{A.~A. Abdulquadir et al. Usability study of a learning management system (LMS). \emph{SIGITE}, 2023.}
-  \refitem{[4]}{W.~Chen et al. Usability of learning management systems for instructors: the case of Canvas. \emph{LCT}, LNCS 12784, 2021.}
-  \refitem{[5]}{V.~Braun, V.~Clarke. Using thematic analysis in psychology. \emph{Qual.\ Res.\ Psychol.} 3(2), 2006.}
-  \vspace{0.06in}
-  {\SemiBold Canvas behavior} (checked Dec.\ 2026)\par\vspace{0.05in}
-  \refitem{[C1]}{Canvas Instructor Guide. How do I create rules for an assignment group?}
-  \refitem{[C2]}{Canvas Community. Replacing lowest test grade with final exam grade.}
-  \refitem{[C3]}{Utah State Univ. The Canvas grade posting policy vs.\ hide grades feature.}
-  \refitem{[C4]}{MSU Denver. Why isn't my rubric applying scores automatically in SpeedGrader?}
-  \refitem{[C5]}{Canvas Instructor Guide. How do I bulk update due dates and availability dates?}
-  \refitem{[C6]}{Instructure. What we shared at the April 2026 New \& Next Showcase.}
-  \refitem{[C7]}{Instructure Community. Shared inbox for instructors.}
-  }
-}
+\vspace{0.55in}
+\sectionbar{References}
+\begin{sbody}
+{\refsize
+\begin{itemize}[itemsep=0.07in,leftmargin=0.32in,labelsep=0.12in]
+  \item[{[1]}] Abid et al. An Evaluation Framework and Comparative Analysis of the Widely Used Learning Management Systems. PLOS ONE, 2024.
+  \item[{[2]}] Gumasing et al. Usability Evaluation of Online LMS: Comparison between Blackboard and Canvas. ICIEA-Europe, 2022.
+  \item[{[3]}] Abdulquadir et al. Usability Study of a Learning Management System (LMS). SIGITE, 2023.
+  \item[{[4]}] Braun \& Clarke. Using Thematic Analysis in Psychology. Qual.\ Res.\ Psychol., 2006.
+  \item[{[5]}] Chen et al. Usability of LMSs for Instructors: The Case of Canvas. LCT, 2021.
+  \item[{[C1]}] Canvas Instructor Guide. How do I create rules for an assignment group?
+  \item[{[C2]}] Canvas Community. Replacing lowest test grade with final exam grade.
+  \item[{[C3]}] Utah State Univ. Canvas grade posting policy vs.\ hide grades.
+  \item[{[C4]}] MSU Denver. Why isn't my rubric applying scores in SpeedGrader?
+  \item[{[C5]}] Canvas Instructor Guide. How do I bulk update due dates?
+  \item[{[C6]}] Instructure. April 2026 New \& Next Showcase.
+  \item[{[C7]}] Instructure Community. Shared inbox for instructors.
+\end{itemize}}
+\end{sbody}
+\end{textblock*}
 
-% ============================ COLUMNS 3-4: DESIGN ===========================
-\posterbox{name=proto,column=3,span=2,below=header,yshift=-0.42in}{%
-  \sectionhead{4}{Teaching Tar Heels: redesigning where Canvas broke}
-  A React + TypeScript prototype on mock data that rebuilds three workflows and leaves Gradescope alone (T1).
+% ============================ COLUMNS 3-4 ===================================
+\begin{textblock*}{22.8in}(24.45in,4.85in)
+\sectionbar{Prototype}
+\begin{sbody}
+\begin{itemize}
+  \item \textbf{Teaching Tar Heels}: an interactive instructor workspace built with React and TypeScript on mock course data.
+  \item It redesigns three workflows from the themes: grading, scheduling, and team messaging.
+\end{itemize}
+\end{sbody}
 
-  \vspace{0.26in}
-  \begin{minipage}[t]{\dimexpr0.5\linewidth-0.17in\relax}\vspace{0pt}
-  \begin{wfpanel}[equal height group=rowA]{Grading rules with a worked example}{\feat{G1}\,\theme{3}}
-    \shot[height=3.7in]{a_rules}\hfill\shot[height=2.86in]{a_example}
-
-    \vspace{0.26in}
-    \canvastoday\enspace Drop rules exist \rf{C1}, but a final that replaces the lowest midterm
-    needs a placeholder workaround \rf{C2}.
-
-    \vspace{0.14in}
-    \ourdesign\enspace Every rule on one screen, with a live worked example
-    (Maya: 87.3\% → 90.4\%).
-  \end{wfpanel}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{\dimexpr0.5\linewidth-0.17in\relax}\vspace{0pt}
-  \begin{wfpanel}[equal height group=rowA]{Release grades on purpose}{\feat{G3}\,\feat{G4}\,\theme{3}}
-    \shot[height=3.1in]{b_visibility}\hfill\shot[height=2.09in]{release_dialog}
-
-    \vspace{0.26in}
-    \canvastoday\enspace Grades and comments post together \rf{C3}; rubric totals transfer only
-    if a box is ticked \rf{C4}.
-
-    \vspace{0.14in}
-    \ourdesign\enspace Scores and comments release separately after a~\mbox{before → after}
-    review; rubric totals fill in automatically.
-  \end{wfpanel}
+\vspace{0.4in}
+% ---- row 1 ----
+\noindent
+\begin{minipage}[t]{11.4in}
+  \begin{minipage}[c][3.95in][c]{\linewidth}\centering
+    \shot[height=3.9in]{a_rules}\hspace{0.3in}\shot[height=3.9in]{a_example}
   \end{minipage}
-
-  \vspace{0.26in}
-  \begin{minipage}[t]{\dimexpr0.5\linewidth-0.17in\relax}\vspace{0pt}
-  \begin{wfpanel}[equal height group=rowB]{Change a deadline once; AI only proposes}{\feat{R2}\,\theme{7}}
-    {\centering\shot[height=3.85in]{c_review}\par}
-
-    \vspace{0.26in}
-    \canvastoday\enspace Bulk edit covers graded items only \rf{C5}. Agentic AI is limited to
-    the top tier \rf{C6}.
-
-    \vspace{0.14in}
-    \ourdesign\enspace One edit moves every linked page, announcement and reminder, and flags
-    conflicts. A stand-in assistant only proposes.
-  \end{wfpanel}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{\dimexpr0.5\linewidth-0.17in\relax}\vspace{0pt}
-  \begin{wfpanel}[equal height group=rowB]{One inbox for the teaching team}{\feat{C1}\,\theme{5}}
-    {\centering\shot[height=3.85in]{d_inbox}\par}
-
-    \vspace{0.26in}
-    \canvastoday\enspace No shared inbox \rf{C7}. The 800-student course used a shared email
-    account instead.
-
-    \vspace{0.14in}
-    \ourdesign\enspace One queue: every request has an owner and a status; only the owner
-    replies.
-  \end{wfpanel}
-  \end{minipage}
-}
-
-% =============================== EVALUATION ==================================
-\posterbox{name=eval,column=3,between=proto and bottom}{%
-  \sectionhead{5}{Evaluation}
-  \begin{minipage}[t]{\dimexpr\linewidth-3.25in\relax}\vspace{0pt}\RaggedRight\nohyph
-    {\SemiBold Traced, not user-tested.} Each design promise maps to a theme seen in
-    \mbox{≥ 5 of 7} sessions and to a passing unit test.
-  \end{minipage}\hfill
-  \begin{minipage}[t]{3.0in}\vspace{0pt}
-    \begin{tcolorbox}[enhanced,colback=Navy,colframe=Navy,arc=0.12in,left=0.22in,right=0.18in,
-      top=0.14in,bottom=0.16in,fontupper=\color{white}\RaggedRight]
-      {\Display\bfseries\fs{58pt}{60pt}29/29\par}\vspace{0.06in}
-      {\fs{16pt}{20pt}\color{CarolinaLight}\nohyph unit tests pass\\in 5 test suites\par}
-    \end{tcolorbox}
-  \end{minipage}
-
+  \figcap{Figure 2.}{Grading policy (T3): every rule beside a live worked example.}
   \vspace{0.22in}
-  \evalrow{3}{Final replaces lowest midterm}{grades.ts › calculateGrade()}
-    {moves from 82 to 88 when a higher final replaces the lowest midterm}
-  \evalrow{3}{Comment released, score held}{release.ts › planRelease()}
-    {publishes a comment independently of a held score}
-  \evalrow{3}{Rubric total only when complete}{release.ts › rubricTotal()}
-    {requires a valid mark for each criterion before transferring}
-  \evalrow{7}{Conflicts flagged before publishing}{schedule.ts › getScheduleConflicts()}
-    {flags weekend, holiday, and another assignment with the same due date}
-  \evalrow{7}{Assistant handles date moves only}{scheduleAssistant.ts › propose()}
-    {rejects invalid dates, unknown assignments, and unsupported actions}
-  \evalrow{5}{Owner-only replies, no duplicates}{inbox.ts › appendReply()}
-    {blocks duplicate submission … and replies by another staff member}
+  \begin{sbody}\panelsize
+  \begin{itemize}[itemsep=0.12in]
+    \item \textbf{Canvas:} group weights and drop rules [C1]; a final that replaces the lowest midterm needs a workaround [C2].
+    \item \textbf{Ours:} drop, replace, bonus, and group rules on one screen; one student's grade updates live (87.3\% → 90.4\%).
+  \end{itemize}
+  \end{sbody}
+\end{minipage}%
+\hspace{0.9in}%
+\begin{minipage}[t]{10.5in}
+  \begin{minipage}[c][3.95in][c]{\linewidth}\centering
+    \shot[height=2.8in]{b_visibility}\hspace{0.3in}\shot[height=2.8in]{release_dialog}
+  \end{minipage}
+  \figcap{Figure 3.}{Release control (T3, T6): separate score and comment visibility, reviewed before release.}
+  \vspace{0.22in}
+  \begin{sbody}\panelsize
+  \begin{itemize}[itemsep=0.12in]
+    \item \textbf{Canvas:} grades and comments post together [C3]; rubric totals need a setting to fill the grade [C4].
+    \item \textbf{Ours:} scores and comments release separately; rubric totals fill the grade automatically.
+  \end{itemize}
+  \end{sbody}
+\end{minipage}
 
-  \vspace{0.02in}
-  {\smallfont {\SemiBold Next:} a matched-task study against a Canvas sandbox.\par
-  {\SemiBold Not built:} grade-import reconciliation (T1), course templates (T4).\par}
-}
+\vspace{0.65in}
+% ---- row 2 ----
+\noindent
+\begin{minipage}[t]{11.4in}
+  \begin{minipage}[c][4.7in][c]{\linewidth}\centering
+    \shot[height=4.65in]{c_review}
+  \end{minipage}
+  \figcap{Figure 4.}{Schedule assistant (T7): a proposed date change with linked items and conflict flags.}
+  \vspace{0.22in}
+  \begin{sbody}\panelsize
+  \begin{itemize}[itemsep=0.12in]
+    \item \textbf{Canvas:} bulk edit shifts dates of graded items [C5]; agentic AI is in the top paid tier [C6].
+    \item \textbf{Ours:} one request moves linked pages, announcements, and reminders, flags conflicts, and waits for staff approval.
+  \end{itemize}
+  \end{sbody}
+\end{minipage}%
+\hspace{0.9in}%
+\begin{minipage}[t]{10.5in}
+  \begin{minipage}[c][4.7in][c]{\linewidth}\centering
+    \shot[height=4.65in]{d_inbox}
+  \end{minipage}
+  \figcap{Figure 5.}{Shared staff inbox (T5): one queue with an owner and a status for each request.}
+  \vspace{0.22in}
+  \begin{sbody}\panelsize
+  \begin{itemize}[itemsep=0.12in]
+    \item \textbf{Canvas:} no shared staff inbox [C7]; P6 and P7 used a shared email account.
+    \item \textbf{Ours:} staff claim, hand off, and answer requests in one queue; only the owner replies.
+  \end{itemize}
+  \end{sbody}
+\end{minipage}
 
-% =============================== DISCUSSION ==================================
-\posterbox{name=disc,column=4,between=proto and bottom}{\begin{spread}%
-  \sectionhead{6}{What we learned}
-  \rqanswer{1}{Canvas is the hub; Gradescope, WebAssign and static sites take specialist work.}
-  \rqanswer{2}{Grading (7/7). Features are often abandoned when finding or setting them up
-    costs too much (6/7).}
-  \rqanswer{3}{Scale flips features: P1's grade overview suits about 20 students, less so near 100.}
-  \rqanswer{4}{Transparent grading, contextual help, reuse, reliable integrations, team
-    messaging, bounded AI.}
+\vspace{0.7in}
+% ---- bottom row: evaluation | conclusions ----
+\noindent
+\begin{minipage}[t]{11.4in}
+\sectionbar{Evaluation}
+\begin{sbody}
+\begin{itemize}
+  \item Each feature traces to a theme and the interviews behind it (Table 3), checked against cases where instructors were satisfied with Canvas.
+\end{itemize}
+\vspace{0.3in}
+{\tablesize\setlength{\tabcolsep}{0.1in}\renewcommand{\arraystretch}{1.25}%
+\arrayrulecolor{RuleGray}\setlength{\heavyrulewidth}{2pt}\setlength{\lightrulewidth}{1.2pt}%
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight}X l l@{}}
+\toprule
+\thd{Prototype feature} & \thd{Themes} & \thd{Raised by}\\
+\midrule
+Grading policy      & T3      & P5, P7, P8 \\
+Release control     & T3, T6  & P2, P8 \\
+Schedule assistant  & T7      & P5, P7 \\
+Shared staff inbox  & T5      & P6, P7 \\
+\bottomrule
+\end{tabularx}}
+\figcap{Table 3.}{Prototype features with the themes and interviews behind them.}
+\vspace{0.3in}
+\begin{itemize}
+  \item 29 unit tests pass for grade rules, release states, conflicts, assistant limits, and inbox ownership.
+  \item Next: the same tasks in Canvas and the prototype (completion, errors, time, ease, preference).
+\end{itemize}
+\end{sbody}
+\end{minipage}%
+\hspace{0.9in}%
+\begin{minipage}[t]{10.5in}
+\sectionbar{Conclusions}
+\begin{sbody}
+\begin{itemize}
+  \item Canvas works as a hub; friction concentrates in grading, discoverability, and team communication.
+  \item Instructor workarounds can create costs for students.
+  \item Instructors welcome AI that proposes routine changes for their approval.
+  \item {\color{Navy}\bfseries LMS workflows should adapt to each course's size, staffing, and grading model.}
+\end{itemize}
+\end{sbody}
 
-  \vfill
-  {\color{Line}\rule{\linewidth}{1.2pt}}\par\vspace{0.24in}
-  \lesson{1}{{\SemiBold Design for workflow fit,} not feature count.}
-  \lesson{2}{{\SemiBold Instructor usability is student usability:} misleading totals and
-    scattered tools reach students (T6).}
-  \lesson{3}{{\SemiBold Keep AI at the coordination layer:} it proposes; people approve (T7).}
-  \vfill
-  {\color{Line}\rule{\linewidth}{1.2pt}}\par\vspace{0.18in}
-  {\fs{18.5pt}{23.5pt}\color{Muted}{\SemiBold\color{Navy}Limitations.} Eight instructors, mostly CS, math
-  and stats, at one university; self-report data; no inter-rater statistic; some interviewers
-  knew participants.\par}
-\end{spread}}
+\vspace{0.55in}
+\sectionbar{Acknowledgements}
+\begin{sbody}
+We thank the eight instructors who shared their time.
+\end{sbody}
+\end{minipage}
+\end{textblock*}
 
-\end{tcbposter}
+
 \end{document}
