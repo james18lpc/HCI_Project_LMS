@@ -1,6 +1,6 @@
 # Canvas Redesign Feature Specification
 
-Nov 29, 2026 · @Ibrahim
+Nov 29, 2026 · COMP 790 HCI Project
 
 This specification turns our thematic analysis of eight instructors into a buildable feature list. Every feature traces back to a theme and to the interviews that support it, so each design choice can be defended with evidence.
 
